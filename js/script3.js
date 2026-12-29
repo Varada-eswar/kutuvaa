@@ -1,0 +1,1 @@
+const stick=()=>{for(const n of document.querySelectorAll('.stick')){const r=n.previousElementSibling.querySelector('nav').getBoundingClientRect();n.classList.toggle('on',r.height>0&&r.bottom<56)}};addEventListener('scroll',stick,{passive:true});addEventListener('hashchange',()=>setTimeout(stick,50))

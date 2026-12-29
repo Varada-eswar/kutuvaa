@@ -1,0 +1,1 @@
+addEventListener('click',e=>{const b=e.target.closest('[data-trend]');if(!b)return;const d=document.getElementById('sd'),i=d.querySelector('input');d.showModal();i.value=b.dataset.trend;i.oninput()})
