@@ -1,0 +1,4 @@
+function toCats(){const g=document.querySelector('#shop .grid'),t=document.querySelector('.top');scrollTo({top:g.getBoundingClientRect().top+scrollY-(t?t.offsetHeight:0)-30,behavior:'instant'})}
+function show(h){const el=document.getElementById(h.slice(1));document.querySelectorAll('.t').forEach(e=>e.classList.remove('t'));if(el){el.classList.add('t');(h==="#shop"?toCats():el.classList.contains("row")?el.scrollIntoView():scrollTo({top:0,behavior:"instant"}))}else scrollTo({top:0,behavior:"instant"});setTimeout(stick,50)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');try{history.pushState(null,'',h)}catch(_){}show(h)});
+addEventListener('popstate',()=>show(location.hash));if(location.hash)show(location.hash)
